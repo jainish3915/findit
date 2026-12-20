@@ -1,6 +1,7 @@
 const fields = ['itemName', 'category', 'description', 'type', 'location', 'date', 'contact', 'status'];
 const allowedTypes = new Set(['Lost', 'Found']);
 const allowedStatuses = new Set(['Active', 'Claimed']);
+const allowedCategories = new Set(['Electronics', 'Documents', 'Keys', 'Wallet & Cards', 'Bags', 'Books', 'Clothing', 'Other']);
 
 export function validateItemPayload({ partial = false, allowStatus = true } = {}) {
   return (req, res, next) => {
@@ -17,6 +18,9 @@ export function validateItemPayload({ partial = false, allowStatus = true } = {}
     }
     if (Object.hasOwn(req.body, 'type') && !allowedTypes.has(req.body.type)) {
       return res.status(400).json({ success: false, message: 'Type must be Lost or Found.' });
+    }
+    if (Object.hasOwn(req.body, 'category') && !allowedCategories.has(req.body.category)) {
+      return res.status(400).json({ success: false, message: 'Category is not supported.' });
     }
     if (Object.hasOwn(req.body, 'status') && !allowedStatuses.has(req.body.status)) {
       return res.status(400).json({ success: false, message: 'Status must be Active or Claimed.' });

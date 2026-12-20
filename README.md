@@ -87,13 +87,22 @@ The UI should also be checked manually for report creation, editing, filtering, 
 
 ## Code0 development record
 
-The assessment requires real Code0 VS Code Extension activity. Complete and replace the entries below with the actual Code0 prompts, outputs, independent checks, and outcomes before submitting. Do not claim an activity that did not happen.
+Code0 was used in VS Code for four review activities. Each review was requested not to modify files; the findings were independently checked against the source, build, and API tests.
+
+Actual Code0 activities:
+
+- Requirements and architecture review: Code0 reviewed the assessment, workflows, architecture, implemented features, and submission gaps. I independently verified the project structure, API routes, README, and GitHub repository.
+- Backend API review: Code0 reviewed routes, controllers, Mongoose, validation, errors, CORS, and database startup. It highlighted category consistency, MongoDB startup behavior, and request-size handling. I verified the API workflow tests and added backend category validation.
+- React frontend review: Code0 reviewed state management, API integration, forms, filters, dashboard statistics, accessibility, responsive layout, and loading/error states. It identified invalid-date rendering and unused `recent` state. I added an invalid-date fallback and removed the unused state.
+- Testing and submission review: Code0 reviewed package scripts, API tests, README setup, environment examples, Git hygiene, and the Code0 record. I independently verified the public repository, clean Git state, production build, and passing API test suite.
 
 1. Requirements and architecture — prompt: “Review the FindIt assessment requirements and propose a MERN MVC structure.” Verify the folders, API contract, and MongoDB model independently.
 2. Backend API — prompt: “Generate and review CRUD controllers with validation and centralized errors.” Verify HTTP statuses, invalid IDs, and repeat-claim behavior independently.
 3. React components — prompt: “Build reusable responsive components for dashboard, filters, cards, and report forms.” Verify keyboard interaction, validation, and mobile layout independently.
 4. Integration debugging — prompt: “Trace Axios, CORS, MongoDB connection, and API error handling.” Verify the health endpoint, persistence, and browser network responses independently.
 5. Code review — prompt: “Review FindIt for incomplete buttons, hardcoded data, validation gaps, and maintainability issues.” Verify the final build and manual workflows independently.
+
+The five prompt categories listed below are retained as planning examples from the original README; the four activities above are the actual Code0 session record.
 
 ## Known limitations and future improvements
 
