@@ -176,14 +176,87 @@ The implemented UI was also manually checked for report creation, details, editi
 
 ![FindIt report board](docs/screenshots/filtered-board.png)
 
-## Code0 development record
+## Code0 development experience
 
-The Code0 VS Code extension was used during development for four review activities. Code0 suggestions were treated as development assistance: each finding was checked against the source code, local behavior, build output, or API tests before being accepted.
+The Code0 VS Code extension was used as a development assistant during the implementation and review of FindIt. I used it to understand the existing codebase, identify risks, review implementation decisions, and improve the submission evidence. Code0 suggestions were not accepted blindly: I checked each relevant finding against the source code, local application behavior, API responses, build output, or automated tests before making a change.
 
-1. **Requirements and architecture review** - Code0 reviewed the assessment, user workflows, project structure, implemented features, and submission gaps. I independently checked the routes, components, README, and repository state.
-2. **Backend API review** - Code0 reviewed the Express routes, controllers, Mongoose model, validation, errors, CORS, and database startup. It highlighted category consistency, MongoDB startup behavior, and request-size handling. I verified the behavior with API tests and added category validation.
-3. **React frontend review** - Code0 reviewed state management, API integration, forms, filters, dashboard statistics, accessibility, responsive layout, and loading/error states. It identified invalid-date rendering and unused state. I verified the findings, added safe date handling, and removed unused state.
-4. **Testing and submission review** - Code0 reviewed package scripts, API tests, README setup, environment examples, Git hygiene, and the Code0 record. I independently verified the production build, API test suite, screenshots, and public repository.
+The following four activities document how Code0 contributed and how I independently verified the final result.
+
+### Activity 1: Requirements and architecture review
+
+**Task given to Code0:**
+
+I asked Code0 to review the complete workspace against the Frigga Cloud assessment. The review covered the application purpose, user workflows, MERN architecture, implemented functionality, project structure, testing, documentation, and remaining submission gaps.
+
+**How Code0 helped:**
+
+Code0 created a structured overview of the existing application and compared the implementation with the assessment criteria. This made it easier to separate core requirements from optional improvements. It also helped identify the areas that needed stronger evidence for an evaluator, including API documentation, screenshots, test coverage, environment examples, and a clear explanation of the Code0 workflow.
+
+**Independent verification:**
+
+I manually inspected the backend routes, controllers, Mongoose model, frontend components, package scripts, environment examples, and README. I also checked the Git history and repository contents to confirm that the documented architecture matched the actual code.
+
+**Final outcome:**
+
+The project structure and submission plan were clarified. The final README now explains the problem, workflows, architecture, setup process, API surface, testing approach, screenshots, limitations, and submission link.
+
+### Activity 2: Backend API, validation, and security review
+
+**Task given to Code0:**
+
+I asked Code0 to review the Express and MongoDB layers, including routes, controllers, Mongoose validation, request handling, CORS, database startup, error middleware, update behavior, and common invalid-input cases.
+
+**How Code0 helped:**
+
+The review highlighted the importance of keeping category values consistent between the frontend, request middleware, and Mongoose schema. It also drew attention to MongoDB startup behavior, request-size limits, invalid identifiers, and the need for predictable API errors instead of unhandled failures.
+
+**Independent verification:**
+
+I traced the request flow from `itemRoutes.js` through `validateItem.js`, `itemController.js`, and the `Item` model. I then verified the behavior using the API test suite and direct local API requests. I specifically checked invalid IDs, future dates, unsupported fields, unsupported categories, duplicate claims, and simulated database connectivity failures.
+
+**Final outcome:**
+
+The backend now uses strict field and value allowlists, Mongoose validation, safe update fields, centralized error handling, invalid-ID responses, CORS configuration, and a JSON request-size limit. The API tests cover these cases, including the expected HTTP 503 response when database connectivity fails.
+
+### Activity 3: React frontend usability and interface review
+
+**Task given to Code0:**
+
+I asked Code0 to inspect the React application for state-management issues, API integration problems, form behavior, filtering, dashboard statistics, accessibility, responsive layout, loading states, and error handling.
+
+**How Code0 helped:**
+
+Code0 identified an unsafe date-rendering edge case and unused frontend state. Its review also provided a useful checklist for evaluating the user experience around loading, empty results, failed API requests, keyboard focus, and mobile layouts. These findings supported the broader visual redesign and component cleanup.
+
+**Independent verification:**
+
+I reviewed the relevant React components and reproduced the important workflows in the running browser application. I checked report creation, search and filters, item details, editing, claiming, deletion, empty results, connection errors, confirmation prompts, responsive layouts, and dashboard totals. I also confirmed the frontend production build completed successfully.
+
+**Final outcome:**
+
+The frontend includes safe date fallbacks, reusable item cards and details views, loading skeletons, retryable error states, empty states, toast feedback, confirmation dialogs, accessible labels, responsive layouts, and database-backed dashboard statistics. Unused state was removed and the visual design was upgraded without breaking the existing workflows.
+
+### Activity 4: Testing, debugging, and submission review
+
+**Task given to Code0:**
+
+I asked Code0 to review the test scripts, API test coverage, package configuration, README instructions, environment examples, Git hygiene, screenshot evidence, and the Code0 documentation itself.
+
+**How Code0 helped:**
+
+The review exposed areas where a reviewer could be left without enough evidence, especially around test commands, repository setup, screenshot references, and the explanation of independent verification. It also encouraged checking the complete submission as a fresh evaluator would rather than reviewing only individual files.
+
+**Independent verification:**
+
+I ran the API integration suite against the local MongoDB-backed server and confirmed all six tests passed. I ran the Vite production build, checked the generated output, verified the screenshot files referenced by the README, inspected the public GitHub repository, and confirmed the working tree was clean before pushing.
+
+**Final outcome:**
+
+The project has automated coverage for health checks, CRUD operations, search, statistics, claiming, duplicate-claim conflicts, invalid IDs, validation errors, unsupported fields, unsupported categories, and database failures. The README now contains reproducible commands, screenshots, Code0 evidence, limitations, and the public repository link.
+
+### How Code0 was used responsibly
+
+Code0 supported code understanding, review, and prioritization; it did not replace implementation judgment or verification. I remained responsible for deciding which suggestions applied to FindIt, implementing the changes, testing the behavior, and documenting limitations. This workflow helped me use AI productively while still understanding and being able to explain the application architecture and code.
 
 ## Known limitations and next steps
 
