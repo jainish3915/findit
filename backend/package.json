@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "nodemon server.js",
     "start": "node server.js",
-    "test:api": "node --test test/api.test.js"
+    "test:api": "node --test test/*.test.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
